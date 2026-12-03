@@ -1,0 +1,422 @@
+/*
+ * DumplingPanel - Interactive Desktop UI & Theme Layer
+ * Copyright (C) 2026 DumplingPanel Contributors
+ * License: GNU GPL-3.0-or-later
+ */
+
+:root {
+  --dp-accent: #6366f1;
+  --dp-accent-soft: rgba(99, 102, 241, 0.14);
+}
+
+.card {
+  border-radius: 14px;
+  transition: transform 0.18s ease, box-shadow 0.18s ease, border-color 0.18s ease;
+}
+
+.dp-hover-lift:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 12px 26px -10px rgba(15, 23, 42, 0.22);
+  border-color: var(--dp-accent) !important;
+}
+
+.dp-hero-banner {
+  background: linear-gradient(135deg, #1e1b4b 0%, #312e81 50%, #0f172a 100%);
+  color: #f8fafc;
+  border: none;
+  border-radius: 16px;
+}
+
+.dp-hero-banner .text-secondary {
+  color: rgba(226, 232, 240, 0.8) !important;
+}
+
+/* ─── Desktop Environment Canvas ──────────────────────────────────────────── */
+.dp-desktop-root {
+  position: relative;
+  width: 100vw;
+  height: 100vh;
+  overflow: hidden;
+}
+
+.dp-desktop-icons {
+  position: absolute;
+  inset: 18px 18px 80px 18px;
+  display: grid;
+  grid-template-columns: repeat(auto-fill, 88px);
+  grid-auto-rows: 94px;
+  gap: 10px;
+  align-content: start;
+  overflow-y: auto;
+  pointer-events: none;
+}
+
+.dp-style-mac .dp-desktop-icons {
+  top: 48px;
+  bottom: 92px;
+}
+
+.dp-desktop-icon-btn {
+  pointer-events: auto;
+  background: transparent;
+  border: 1px solid transparent;
+  border-radius: 12px;
+  padding: 6px 4px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: flex-start;
+  gap: 6px;
+  color: #f8fafc;
+  cursor: pointer;
+  transition: background-color 0.15s ease, transform 0.15s ease, border-color 0.15s ease;
+}
+
+.dp-desktop-icon-btn:hover {
+  background: rgba(255, 255, 255, 0.12);
+  border-color: rgba(255, 255, 255, 0.22);
+  transform: translateY(-2px);
+}
+
+.dp-desktop-icon-box {
+  width: 48px;
+  height: 48px;
+  border-radius: 13px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.dp-desktop-icon-label {
+  font-size: 0.72rem;
+  font-weight: 500;
+  line-height: 1.15;
+  text-align: center;
+  text-shadow: 0 1px 3px rgba(0, 0, 0, 0.85);
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+/* ─── Floating Desktop Widgets ────────────────────────────────────────────── */
+.dp-widgets-stack {
+  position: absolute;
+  top: 18px;
+  right: 18px;
+  width: 240px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  z-index: 20;
+}
+
+.dp-style-mac .dp-widgets-stack {
+  top: 48px;
+}
+
+.dp-desktop-widget {
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  background: rgba(var(--tblr-bg-surface-rgb, 255, 255, 255), 0.82);
+  border: 1px solid rgba(148, 163, 184, 0.28);
+}
+
+/* ─── Floating Window Manager ─────────────────────────────────────────────── */
+.dp-window {
+  position: fixed;
+  display: flex;
+  flex-direction: column;
+  border-radius: 12px;
+  overflow: hidden;
+  border: 1px solid rgba(148, 163, 184, 0.28);
+  transition: box-shadow 0.15s ease;
+}
+
+.dp-window-mac {
+  border-radius: 14px;
+}
+
+.dp-window-active {
+  box-shadow: 0 24px 56px -12px rgba(0, 0, 0, 0.55) !important;
+  border-color: var(--dp-accent) !important;
+}
+
+.dp-window-maximized {
+  border-radius: 0 !important;
+}
+
+.dp-window-titlebar {
+  height: 38px;
+  flex-shrink: 0;
+  cursor: grab;
+  border-bottom: 1px solid rgba(148, 163, 184, 0.2);
+  background: rgba(var(--tblr-bg-surface-rgb, 255, 255, 255), 0.92);
+}
+
+.dp-window-titlebar:active {
+  cursor: grabbing;
+}
+
+.dp-window-body {
+  flex: 1;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+  overflow-y: auto;
+  overflow-x: hidden;
+}
+
+.dp-window-resize {
+  position: absolute;
+  right: 0;
+  bottom: 0;
+  width: 16px;
+  height: 16px;
+  cursor: nwse-resize;
+  background: linear-gradient(135deg, transparent 50%, rgba(148, 163, 184, 0.55) 50%);
+}
+
+.dp-mac-dot {
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  border: none;
+  padding: 0;
+  cursor: pointer;
+}
+
+.dp-mac-close { background: #ff5f57; }
+.dp-mac-min { background: #febc2e; }
+.dp-mac-max { background: #28c840; }
+
+/* ─── K-Style Taskbar & Start Menu ────────────────────────────────────────── */
+.dp-k-taskbar {
+  height: 48px;
+  z-index: 2000;
+  background: rgba(15, 23, 42, 0.86);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  border-top: 1px solid rgba(255, 255, 255, 0.12);
+}
+
+.dp-k-start-btn {
+  background: rgba(255, 255, 255, 0.08);
+  color: #f8fafc;
+  border: 1px solid rgba(255, 255, 255, 0.14);
+}
+
+.dp-k-start-btn.active,
+.dp-k-start-btn:hover {
+  background: var(--dp-accent);
+  color: #fff;
+}
+
+.dp-k-task-item {
+  background: rgba(255, 255, 255, 0.06);
+  color: #e2e8f0;
+  border: 1px solid transparent;
+  border-bottom: 2px solid transparent;
+}
+
+.dp-k-task-item.active {
+  background: rgba(255, 255, 255, 0.16);
+  border-bottom-color: var(--dp-accent);
+  color: #fff;
+}
+
+.dp-k-task-item.minimized {
+  opacity: 0.65;
+}
+
+.dp-show-desktop-btn {
+  width: 8px;
+  height: 30px;
+  border: 1px solid rgba(255, 255, 255, 0.25);
+  border-radius: 3px;
+  background: rgba(255, 255, 255, 0.08);
+  cursor: pointer;
+}
+
+.dp-start-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 1990;
+}
+
+.dp-start-menu {
+  position: fixed;
+  left: 10px;
+  bottom: 56px;
+  width: min(520px, calc(100vw - 20px));
+  z-index: 2010;
+  border-radius: 14px;
+}
+
+.dp-start-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+  gap: 6px;
+  max-height: 340px;
+  overflow-y: auto;
+}
+
+.dp-start-item {
+  display: flex;
+  align-items: center;
+  padding: 6px 8px;
+  border-radius: 8px;
+}
+
+/* ─── Mac-Style Top Menu Bar & Floating Dock ──────────────────────────────── */
+.dp-mac-menubar {
+  height: 34px;
+  z-index: 2000;
+  background: rgba(15, 23, 42, 0.72);
+  color: #f8fafc;
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.12);
+}
+
+.dp-mac-dock-wrap {
+  z-index: 2000;
+}
+
+.dp-mac-dock {
+  background: rgba(15, 23, 42, 0.65);
+  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
+  border: 1px solid rgba(255, 255, 255, 0.18);
+  border-radius: 20px;
+  box-shadow: 0 16px 38px rgba(0, 0, 0, 0.45);
+  max-width: calc(100vw - 24px);
+  overflow-x: auto;
+}
+
+.dp-dock-item {
+  position: relative;
+  background: transparent;
+  border: none;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  cursor: pointer;
+  transition: transform 0.18s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.dp-dock-item:hover {
+  transform: scale(1.26) translateY(-6px);
+}
+
+.dp-dock-icon {
+  width: 44px;
+  height: 44px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.dp-dock-dot {
+  width: 5px;
+  height: 5px;
+  border-radius: 50%;
+  background: #f8fafc;
+  margin-top: 3px;
+}
+
+.dp-dock-divider {
+  width: 1px;
+  height: 36px;
+  background: rgba(255, 255, 255, 0.22);
+  margin: 0 4px;
+}
+
+/* ─── Command Palette & Misc ──────────────────────────────────────────────── */
+.dp-cmd-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 2100;
+  background: rgba(15, 23, 42, 0.6);
+  backdrop-filter: blur(6px);
+  display: flex;
+  align-items: flex-start;
+  justify-content: center;
+  padding-top: 10vh;
+}
+
+.dp-cmd-box {
+  width: 100%;
+  max-width: 580px;
+  border-radius: 16px;
+  overflow: hidden;
+  box-shadow: 0 24px 48px rgba(0, 0, 0, 0.4);
+}
+
+.dp-fade-enter-active,
+.dp-fade-leave-active {
+  transition: opacity 0.16s ease, transform 0.16s ease;
+}
+
+.dp-fade-enter-from,
+.dp-fade-leave-to {
+  opacity: 0;
+  transform: translateY(6px);
+}
+
+.dp-route-enter {
+  animation: dpRouteFadeIn 0.16s ease both;
+}
+
+@keyframes dpRouteFadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.dp-compact .card-body {
+  padding: 0.85rem 1rem;
+}
+
+.dp-compact .table td,
+.dp-compact .table th {
+  padding-top: 0.45rem;
+  padding-bottom: 0.45rem;
+}
+
+.dp-terminal-output {
+  background: #0b1120;
+  color: #e2e8f0;
+  font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+  font-size: 0.8rem;
+  border-radius: 10px;
+  padding: 0.9rem 1rem;
+  max-height: 360px;
+  overflow-y: auto;
+  white-space: pre-wrap;
+  word-break: break-word;
+}
+
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  background: rgba(148, 163, 184, 0.35);
+  border-radius: 999px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(148, 163, 184, 0.6);
+}

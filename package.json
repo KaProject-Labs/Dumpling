@@ -1,0 +1,22 @@
+{
+  "name": "dumpling-panel",
+  "version": "1.0.0",
+  "private": true,
+  "description": "DumplingPanel — Open-Source VPS Management Panel powered by Bun, Hono, Vue 3, and Tabler.io",
+  "author": "KaProject Labs",
+  "license": "GPL-3.0-or-later",
+  "workspaces": [
+    "backend",
+    "frontend"
+  ],
+  "scripts": {
+    "dev": "bun run dev.ts",
+    "dev:backend": "bun --watch backend/index.ts",
+    "dev:frontend": "bun --cwd frontend dev",
+    "build:frontend": "bun --cwd frontend build",
+    "typecheck:backend": "bunx tsc --noEmit -p backend/tsconfig.json",
+    "typecheck:frontend": "bun --cwd frontend typecheck",
+    "typecheck": "bun run typecheck:backend && bun run typecheck:frontend",
+    "start": "NODE_ENV=production bun backend/index.ts"
+  }
+}
