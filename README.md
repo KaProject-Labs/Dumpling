@@ -63,7 +63,7 @@ DumplingPanel automatically detects your OS and package manager during installat
 Run as `root` on any supported Linux VPS:
 
 ```bash
-curl -fsSL https://raw.githubusercontent.com/dumplingpanel/dumpling-panel/main/install.sh | sudo bash
+curl -fsSL https://raw.githubusercontent.com/KaProject-Labs/Dumpling/main/install.sh | sudo bash
 ```
 
 #### Optional: Enable Instant noVNC GUI Streaming (VS Code, Firefox, etc.)
